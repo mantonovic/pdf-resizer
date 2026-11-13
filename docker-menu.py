@@ -22,8 +22,10 @@ MENU_OPTIONS = {
 
 def discover_source_pdfs(data_dir: Path) -> list[Path]:
     return sorted(
-        path for path in data_dir.rglob("*.pdf")
-        if path.is_file() and not GENERATED_SUFFIX_RE.search(path.stem)
+        path for path in data_dir.rglob("*")
+        if path.is_file()
+        and path.suffix.lower() == ".pdf"
+        and not GENERATED_SUFFIX_RE.search(path.stem)
     )
 
 
