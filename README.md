@@ -129,3 +129,14 @@ docker run --rm \
 ```
 
 For detailed options and examples, see the script docs in [docs/](docs).
+
+
+# Dev corner
+
+Build, Tag and push to repository:
+
+```bash
+docker build -t pdf-tools .
+docker tag pdf-tools:latest ghcr.io/mantonovic/pdf-tools/pdf-tools
+docker push ghcr.io/mantonovic/pdf-tools/pdf-tools:latest
+```
