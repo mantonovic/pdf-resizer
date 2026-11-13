@@ -161,10 +161,12 @@ def gather_pdf_files(input_path: Path, recursive: bool) -> list[Path]:
     if not input_path.is_dir():
         return []
 
-    pattern = "**/*.pdf" if recursive else "*.pdf"
+    pattern = "**/*" if recursive else "*"
     return sorted(
         path for path in input_path.glob(pattern)
-        if path.is_file() and not GENERATED_SUFFIX_RE.search(path.stem)
+        if path.is_file()
+        and path.suffix.lower() == ".pdf"
+        and not GENERATED_SUFFIX_RE.search(path.stem)
     )
 
 
